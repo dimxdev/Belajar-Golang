@@ -2,13 +2,18 @@ package main
 
 import (
 	"fmt"
+	"os"
 
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 )
 
 func main() {
-	dsn := "host=localhost user=postgres password=Brotowali123 dbname=belajar_gorm port=5432 sslmode=disable"
+	// Contoh: DATABASE_DSN="host=localhost user=postgres password=... dbname=belajar_gorm port=5432 sslmode=disable"
+	dsn := os.Getenv("DATABASE_DSN")
+	if dsn == "" {
+		panic("DATABASE_DSN belum diatur")
+	}
 
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
 
